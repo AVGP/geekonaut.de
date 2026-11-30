@@ -12,6 +12,8 @@ tags:
 
 - There are decentralised protocols for the social web: [ATProto](https://atproto.com/) and [ActivityPub](https://activitypub.rocks/)
 - While different in the details, the goal is to avoid a central authority on the social web
+- ActivityPub resembles how email works with servers federating with other servers
+- ATProto separates services from data and identity 
 
 Remember when we all were hanging out on Twitter?
 Yes, before it turned to shit and before it was owned by Phony Stark?
