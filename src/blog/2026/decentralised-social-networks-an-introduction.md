@@ -73,7 +73,7 @@ Two such open protocols emerged as of today: [ActivityPub](https://activitypub.r
 
 ## Mastodon and ActivityPub
 
-![In ActivityPub different instances federate data for their local users to other instances in the network](/assets/images/post-images/decentralised-social-networks/activitypub-decentralised-network.png)
+![In ActivityPub different instances federate data for their local users to other instances in the network](/assets/images/post-images/decentralised-social-networks/activitypub-decentralised-social-network.png)
 
 ActivityPub is a [W3C Recommendation](https://www.w3.org/TR/activitypub/) and in turn based on [ActivityStreams 2.0](https://www.w3.org/TR/activitystreams-core/), another W3C Recommendation.
 
@@ -199,7 +199,7 @@ I also realised that I'm not okay with my data being stored in the US, when I ha
 
 So my data started on the Bluesky PDS, then seamlessly moved to my own PDS, then to Eurosky (because I can't be arsed to run my own PDS). Then I wanted to import my massive Spotify history into [teal.fm](https://teal.fm/profile/splitti.online) and to avoid hitting the rate limit during that process, I moved my data to my own PDS again and once it was done back to Eurosky. 🤣
 
-That proves, that I truly control my data. All my services keep working, no matter where my data sits and moving between PDSes was easy.
+That proves that I truly control my data. All my services keep working, no matter where my data sits and moving between PDSes was easy.
 
 ## My takeaway
 
