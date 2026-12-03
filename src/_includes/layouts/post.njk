@@ -32,6 +32,14 @@ layout: layouts/base.njk
       {{ content | safe }}
     </div>
 
+    <aside class="tea-cta-box" aria-label="Support on Ko-fi">
+      <div class="tea-cta-copy">
+        <span class="tea-cta-title">★ REFILL MANA // ENJOYED THIS TRANSMISSION?</span>
+        <p>If this post helped you out or sparked curiosity, consider fueling the next one with a cup of tea!</p>
+      </div>
+      {% include "partials/tea-button.njk" %}
+    </aside>
+
     {% set previousPost = collections.blog | getPreviousCollectionItem(page) %}
     {% set nextPost = collections.blog | getNextCollectionItem(page) %}
     <nav class="post-nav" aria-label="Blog post navigation">

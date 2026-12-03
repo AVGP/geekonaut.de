@@ -515,6 +515,13 @@
     margin-block-start: 0.2rem;
   }
 
+  .brand-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
   /* Primary Navigation */
   .site-nav {
     margin-block-start: var(--space-md);
@@ -629,9 +636,124 @@
   }
 
   @media (pointer: coarse) {
-    .pixel-btn {
+    .pixel-btn,
+    .tea-btn:any-link {
       min-block-size: 2.5rem;
-      padding: 0.4rem 0.75rem;
+      padding: 0.45rem 0.85rem;
+    }
+  }
+
+  /* 8-Bit Retro "Buy me a tea" Ko-fi Button */
+  .tea-btn:any-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-block-size: 2.25rem;
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #14181d;
+    background-color: #ffd166;
+    border: 2px solid var(--border-primary);
+    box-shadow:
+      inset 2px 2px 0 #fff2b2,
+      inset -2px -2px 0 #d99a1e,
+      3px 3px 0 var(--shadow-pixel);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+  }
+
+  .tea-btn:any-link:hover {
+    color: #14181d;
+    background-color: #ffe08a;
+    transform: translate(-1px, -1px);
+    box-shadow:
+      inset 2px 2px 0 #fff7d1,
+      inset -2px -2px 0 #e0a629,
+      4px 4px 0 var(--accent-primary);
+  }
+
+  .tea-btn:any-link:active {
+    color: #14181d;
+    background-color: #f4be42;
+    transform: translate(2px, 2px);
+    box-shadow:
+      inset 2px 2px 0 #d99a1e,
+      inset -2px -2px 0 #fff2b2,
+      1px 1px 0 var(--shadow-pixel);
+  }
+
+  .tea-btn--compact:any-link {
+    min-block-size: 2rem;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .tea-icon {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+
+  .tea-btn:hover .tea-steam {
+    animation: tea-steam-rise 0.6s steps(2, end) infinite;
+  }
+
+  @keyframes tea-steam-rise {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1px);
+    }
+  }
+
+  /* 8-Bit Retro Tea Support Callout Box (Post & Stuff Layouts) */
+  .tea-cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-block-start: var(--space-xl);
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--bg-elevated);
+    border: 2px solid var(--border-primary);
+    box-shadow: 4px 4px 0 var(--shadow-pixel);
+  }
+
+  .tea-cta-copy {
+    flex: 1 1 16rem;
+  }
+
+  .tea-cta-title {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent-secondary);
+    margin-block-end: 0.2rem;
+  }
+
+  .tea-cta-copy p {
+    margin-block-end: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  @media (forced-colors: active) {
+    .tea-btn:any-link {
+      background-color: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+      box-shadow: none;
     }
   }
 

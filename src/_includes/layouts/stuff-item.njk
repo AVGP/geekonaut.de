@@ -45,6 +45,14 @@ layout: layouts/base.njk
       {{ content | safe }}
     </div>
 
+    <aside class="tea-cta-box" aria-label="Support on Ko-fi">
+      <div class="tea-cta-copy">
+        <span class="tea-cta-title">★ REFILL MANA // LIKE THIS CARTRIDGE?</span>
+        <p>If you enjoyed this project or experiment, consider buying me a cup of tea on Ko-fi!</p>
+      </div>
+      {% include "partials/tea-button.njk" %}
+    </aside>
+
     <div style="margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 2px dashed var(--border-subtle);">
       <a href="/stuff/" class="pixel-btn">← Back to ~/stuff Cartridge Rack</a>
     </div>
