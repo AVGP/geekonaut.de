@@ -20,6 +20,8 @@ It was fragmented and it often felt very _detached_ and _cluttered_ to stay in t
 
 ## Social open source on Github
 
+![My heatmap of Github activity for 2026](/assets/images/post-images/github-heatmap.jpg)
+
 Then Github came around. They hosted your stuff for free (unless you wanted private repositories, that's what cost money back then).
 There was a convention that if you had a README.md, it would render on the project homepage. They also explained how to get a copy of the code, offering git via SSH, HTTPS or just as a zip file. It showed the branches, releases and some more nice stuff.
 
