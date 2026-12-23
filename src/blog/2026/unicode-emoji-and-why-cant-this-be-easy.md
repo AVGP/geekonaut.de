@@ -42,7 +42,7 @@ So, no problemo. We'll slap this onto our HTML and be done:
 ```
 
 Ah yes, [UTF-8](https://en.wikipedia.org/wiki/UTF-8). It stands for "Unicode Transformation Format – 8-bit".
-It was documented up by [Ken Thompson](https://en.wikipedia.org/wiki/Ken_Thompson) and [Rob Pike](https://en.wikipedia.org/wiki/Rob_Pike) in 1993 and became an ISO standard with the designation "UTF-8" in 1996.
+It was designed by [Ken Thompson](https://en.wikipedia.org/wiki/Ken_Thompson) and [Rob Pike](https://en.wikipedia.org/wiki/Rob_Pike) in 1993 and became an ISO standard with the designation "UTF-8" in 1996.
 
 30 years later, here I am, whining about text encoding.
 
@@ -58,7 +58,7 @@ On another Android phone, running the same version as mine and in the same brows
 
 ![](/assets/images/post-images/encoding-woes-game-on-android.jpg)
 
-These are UTF-8 characters, so why do they _sometimes_ look wrong? Well, because UTF-8 isn't a character encoding itself. It's a ✨character encoding✨.
+These are UTF-8 characters, so why do they _sometimes_ look wrong? Well, because UTF-8 isn't a _character set_ itself. It's a ✨_character encoding_✨.
 
 My first thought when I realised this was: _WHY THE FUnK ARE WE CALLING IT A CHARSET IN HTML THEN?_
 
