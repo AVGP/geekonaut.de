@@ -130,7 +130,7 @@ var cactusPos = 100;
 var playerPos = 0;
 ```
 
-This sets up things we'll need later. The first three are constants, because the three HTML elements themselves y won't change, we'll only update their properties (like their text or their style properties). The other three things are keeping track of the changing state of the game, like the position of the cactus or the score.
+This sets up things we'll need later. The first three are constants, because the three HTML elements themselves won't change, we'll only update their properties (like their text or their style properties). The other three things are keeping track of the changing state of the game, like the position of the cactus or the score.
 
 Time to get a move on! Let's move the cactus from right to left. To do so, we move it's `style.left` to a percentage from 99 to 0, then reset it to 99 and rinse, repeat:
 
