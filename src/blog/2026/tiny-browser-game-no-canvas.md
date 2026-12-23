@@ -78,7 +78,7 @@ Let's start building!
 
 Alright, that's a good start. Score display, player, obstacle and a horizont to give it a bit of depth.
 
-Note that the `<meta charset="utf-8">` should be optional. But it isn't. Because we generally can't have nice things.
+Note that the `<meta charset="utf-8">` should be optional. But [it isn't, because Emoji is complicated](/blog/2026/unicode-emoji-and-why-cant-this-be-easy/).
 
 ## Styling and positioning
 
