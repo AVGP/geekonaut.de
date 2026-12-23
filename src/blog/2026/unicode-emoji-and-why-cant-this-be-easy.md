@@ -154,7 +154,7 @@ And as if UTF-8, Unicode versions and fonts weren't enough to be annoyed about, 
 When we're sending data to the browser, we have a few ways of telling the browser what encoding to expect:
 
 - The server can specify it as part of the `Content-Type` header: `text/html; charset=utf-8`
-- The HTML can specify it with `<meta charset="utf-8">` or `<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+- The HTML can specify it with `<meta charset="utf-8">` or `<meta http-equiv="Content-Type" content="text/html; charset=utf-8">`
 - A [BOM](https://www.w3.org/International/questions/qa-byte-order-mark.en.html) (byte-order mark) in the first three bytes of the file: `0xEFBBBF`
 
 After these things fail, it's basically guessing and eventually falling back to a _default encoding_ if the guessing doesn't find anything.
