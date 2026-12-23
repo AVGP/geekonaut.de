@@ -31,6 +31,8 @@ We'll use two emojis for our player (🏃‍➡️) and our obstacle (🌵) and 
 The obstacle will move from the right to the left, the player will jump when you tap or click.
 Make it over the cactus? Score! Didn't jump in time? Game over.
 
+![The finished game - jump over a cactus or it's game over](/assets/images/post-images/tinygame-done.gif)
+
 Simple.
 
 ## A normal browser game setup
