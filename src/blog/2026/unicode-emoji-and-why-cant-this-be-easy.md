@@ -140,13 +140,19 @@ Some fonts generally have limited character support. For example [Minlo](https:/
 
 Here's is a shortened version of the intro sentence rendering with Minlo:
 
-<iframe src="data:text/html;charset=utf-8;base64,PHN0eWxlPg0KQGZvbnQtZmFjZSB7DQogIGZvbnQtZmFtaWx5OiBtaW5sbzsNCiAgZm9udC1kaXNwbGF5OiBzd2FwOw0KICBzcmM6IHVybCgnaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL2pvZWxlc2tvL21pbmxvLWZvbnRANTU2YjFiZS9NaW5sby1SZWd1bGFyLndvZmYyJykgZm9ybWF0KCd3b2ZmMicpOw0KfQ0KDQoqIHsgZm9udC1mYW1pbHk6IG1pbmxvOyB9DQo8L3N0eWxlPg0KPHA+SGVsbG8sIGdyw7xlemksIHNhbHV0LCBjaWFvLCBib25qb3VyLCBob2xhLCBvbMOhIQ==" width="100%" height="50"></iframe>
+![Some of these characters are not like the others..](/assets/images/post-images/encoding-woes-fallback-font.png)
 
 Notice something? The non-ASCII characters look _weird_. That's because they are rendered in a fallback font.
 
 Another quirk is that different systems use different fonts for emojis. [Here's Emojipedia for the Person Running Facing Right](https://emojipedia.org/person_running_facing_right#designs) across different Emoji fonts.
 
-And then there are funky things, like the [Hairy Heart Unicode issue with Android 4.4](https://en.wikipedia.org/wiki/Hearts_in_Unicode#Hairy_heart), caused by something from medieval times. You're welcome.
+Oh and while we're at it - here are two smileys from the 1996 Unicode 1.0 character set: ☺ vs. ☺️. This one is called "White Smiley Face" in Unicode.
+They are technically the same Unicode code point (U+263A), but the second one has a modifier that forces Emoji (U+FE0F) as well.
+But some systems and fonts might show the graphical emoji either way instead of the text symbol. 
+And you know what? There's an old IBM PC encoding, called `CP137` that had the same smiley face at 0x1, which in ASCII is a special control character.
+But because ✨reasons✨ Windows still supports it, so `Alt+1` still creates this smiley face character on Windows. It _produces_ the same Unicde code point, however. ARGH. And don't get me started on ☻ which also has this CP137 weirdness but always renders like this in Unicode. (_sighs heavily_)
+
+And then there are more funky things, like the [Hairy Heart Unicode issue with Android 4.4](https://en.wikipedia.org/wiki/Hearts_in_Unicode#Hairy_heart), caused by something from medieval times. You're welcome.
 
 ## Browsers and character encoding
 
