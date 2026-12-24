@@ -107,10 +107,10 @@ For 🛸 it's `U+1F6F8`. That code point directly maps to 🛸 and that's it.
 
 With 🏃‍➡️ it's more complicated: It's a _combination_ of Unicode code points!
 
-- `U+27A1` (Rightwards Black Arrow ➡) — Unicode 1.1 (1993)
-- `U+200D` (Zero Width Joiner) — Unicode 1.1 (1993)
-- `U+FE0F` (Variation Selector-16) — Unicode 3.2 (2002)
 - `U+1F3C3` (Runner 🏃) — Unicode 6.0 (2010)
+- `U+200D` (Zero Width Joiner) — Unicode 1.1 (1993)
+- `U+27A1` (Rightwards Black Arrow ➡) — Unicode 1.1 (1993)
+- `U+FE0F` (Variation Selector-16, forcing emoji rendering) — Unicode 3.2 (2002)
 
 Okay. This _does_ make sense, because you can get a "Woman Running Facing Right". We need "Runner", but we could just add "female" or something to it, right? No, wrong. This is how you make "Woman Running Facing Right":
 
