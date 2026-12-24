@@ -148,7 +148,9 @@ Another quirk is that different systems use different fonts for emojis. [Here's 
 
 Oh and while we're at it - here are two smileys from the 1996 Unicode 1.0 character set: ☺ vs. ☺️. This one is called "White Smiley Face" in Unicode.
 They are technically the same Unicode code point (U+263A), but the second one has a modifier that forces Emoji (U+FE0F) as well.
+
 But some systems and fonts might show the graphical emoji either way instead of the text symbol. 
+
 And you know what? There's an old IBM PC encoding, called `CP137` that had the same smiley face at 0x1, which in ASCII is a special control character.
 But because ✨reasons✨ Windows still supports it, so `Alt+1` still creates this smiley face character on Windows. It _produces_ the same Unicde code point, however. ARGH. And don't get me started on ☻ which also has this CP137 weirdness but always renders like this in Unicode. (_sighs heavily_)
 
