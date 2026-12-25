@@ -40,6 +40,10 @@ layout: layouts/base.njk
       {% include "partials/tea-button.njk" %}
     </aside>
 
+    <div data-webmention-target="" data-webmention-limit="10"></div>
+    <link rel="stylesheet" href="https://webmention.io/assets/webmention-render.css">
+    <script src="https://webmention.io/js/webmention-render.js" defer></script>
+
     {% set previousPost = collections.blog | getPreviousCollectionItem(page) %}
     {% set nextPost = collections.blog | getNextCollectionItem(page) %}
     <nav class="post-nav" aria-label="Blog post navigation">
