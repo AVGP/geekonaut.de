@@ -1,0 +1,28 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: ["blog"]
+layout: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xml:base="{{ site.url | addPathPrefixToFullUrl }}" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Geekonaut</title>
+    <link>{{ site.url | addPathPrefixToFullUrl }}</link>
+    <atom:link href="{{ permalink | htmlBaseUrl(site.url) }}" rel="self" type="application/rss+xml" />
+    <description>Technical exploration, thoughts and articles by Martin Splitt</description>
+    <language>{{ site.language }}</language>
+    {%- for post in collections.blog %}
+    {%- set absolutePostUrl = post.url | htmlBaseUrl(site.url) %}
+    <item>
+      <title>{{ post.data.title }}</title>
+      <link>{{ absolutePostUrl }}</link>
+      <description>{% if post.data.summary %}{{ post.data.summary }}{% else %}{{ post.content | renderTransforms(post.data.page, site.url) }}{% endif %}</description>
+      <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+      <dc:creator>{{ site.author.name }}</dc:creator>
+      <guid>{{ absolutePostUrl }}</guid>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

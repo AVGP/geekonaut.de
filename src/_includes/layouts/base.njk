@@ -16,10 +16,10 @@
   </script>
   {% set ogTitle %}{% if title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }} — {{ site.tagline }}{% endif %}{% endset %}
   {% set ogDescription = summary or description or site.subtitle %}
-  {% set canonicalUrl = page.url | absoluteUrl(site.url) %}
+  {% set canonicalUrl = page.url | toAbsoluteUrl(site.url) %}
   {% set defaultOgImage = "/assets/images/og-default.png" %}
   {% set resolvedImagePath = preview_image or (content | firstImage) or defaultOgImage %}
-  {% set ogImage = resolvedImagePath | absoluteUrl(site.url, page.url) %}
+  {% set ogImage = resolvedImagePath | toAbsoluteUrl(site.url, page.url) %}
   {% set isArticle = page.url and page.url.startsWith("/blog/") and page.url != "/blog/" %}
   <title>{{ ogTitle }}</title>
   <meta name="description" content="{{ ogDescription }}">
@@ -47,7 +47,6 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%230b0f14'/><rect x='2' y='2' width='12' height='12' fill='%2338f29b'/><rect x='4' y='4' width='8' height='8' fill='%230b0f14'/><rect x='5' y='6' width='2' height='2' fill='%2338f29b'/><rect x='9' y='6' width='2' height='2' fill='%2338f29b'/><rect x='6' y='10' width='4' height='1' fill='%23ff6b9d'/></svg>">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/prism-vscode-dark-plus.css">
-  <link rel="canonical" href={{ pageUrl }}">
   <link rel="me atproto" href="https://splitti.online">
   <link rel="me" href="https://github.com/AVGP">
   <link rel="webmention" href="https://webmention.io/geekonaut.de/webmention">

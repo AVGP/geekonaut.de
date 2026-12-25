@@ -1,5 +1,5 @@
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const { feedPlugin } = require("@11ty/eleventy-plugin-rss");
+const pluginRss = require("@11ty/eleventy-plugin-rss");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
@@ -99,7 +99,7 @@ module.exports = function (eleventyConfig) {
   });
 
   // Resolve a path or URL to an absolute URL using site.url
-  eleventyConfig.addFilter("absoluteUrl", (urlPath, baseUrl, pageUrl = "/") => {
+  eleventyConfig.addFilter("toAbsoluteUrl", (urlPath, baseUrl, pageUrl = "/") => {
     if (!urlPath) return "";
     const trimmed = String(urlPath).trim();
     if (/^https?:\/\//i.test(trimmed)) return trimmed;
@@ -129,24 +129,7 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
   });
 
-  eleventyConfig.addPlugin(feedPlugin, {
-		type: "rss", // or "rss", "json"
-		outputPath: "/feed.xml",
-		collection: {
-			name: "blog", // iterate over which collection
-			limit: 10,     // 0 means no limit
-			sort: "descending",  // or "descending", "ascending"
-		},
-		metadata: {
-			language: "en",
-			title: "Geekonaut",
-			subtitle: "Technical exploration, thoughts and articles by Martin Splitt",
-			base: "https://geekonaut.de",
-			author: {
-				name: "Martin Splitt"
-			}
-		}
-	});
+  eleventyConfig.addPlugin(pluginRss);
 
   // polling because...ugh
   eleventyConfig.setChokidarConfig({
