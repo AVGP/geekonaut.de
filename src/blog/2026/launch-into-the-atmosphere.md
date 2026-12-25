@@ -18,7 +18,7 @@ tags:
 - Your account is on a server (Personal Data Server, PDS) of your choosing, which can be _anywhere on the internet_.
 - You allow applications access to your PDS, so they can read and write data into it.
 - Many apps work together by sharing the data format and location in your PDS, so you can move between apps easily.
-- If you have a [Bluesky](https://bluesky.social) account, you _already have an ATmosphere account_!
+- If you have a [Bluesky](https://bsky.social) account, you _already have an ATmosphere account_!
 - Bluesky is just a small part of the ecosystem, [go explore](https://atstore.fyi)!
 
 ## Liftoff now, read later
