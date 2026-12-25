@@ -82,6 +82,42 @@ module.exports = function (eleventyConfig) {
     return tags.filter((t) => t !== excluded && t !== "blog" && t !== "stuff");
   });
 
+  // Extract the first usable <img src="..."> from rendered HTML for OpenGraph previews
+  eleventyConfig.addFilter("firstImage", (html) => {
+    if (!html) return null;
+    const imgTagRegex = /<img\b[^>]*>/gi;
+    let match;
+    while ((match = imgTagRegex.exec(String(html))) !== null) {
+      const tag = match[0];
+      if (/\bdata-og-ignore\b/i.test(tag)) continue;
+      const srcMatch = tag.match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
+      const src = srcMatch && (srcMatch[1] || srcMatch[2] || srcMatch[3]);
+      if (!src || /^data:/i.test(src.trim())) continue;
+      return src.trim();
+    }
+    return null;
+  });
+
+  // Resolve a path or URL to an absolute URL using site.url
+  eleventyConfig.addFilter("absoluteUrl", (urlPath, baseUrl, pageUrl = "/") => {
+    if (!urlPath) return "";
+    const trimmed = String(urlPath).trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    const cleanBase = String(baseUrl || "https://geekonaut.de").replace(/\/+$/, "");
+    if (trimmed.startsWith("/")) {
+      return `${cleanBase}${trimmed}`;
+    }
+    if (trimmed.startsWith("assets/")) {
+      return `${cleanBase}/${trimmed}`;
+    }
+    try {
+      const pageBase = new URL(pageUrl || "/", `${cleanBase}/`).href;
+      return new URL(trimmed, pageBase).href;
+    } catch {
+      return `${cleanBase}/${trimmed.replace(/^\/+/, "")}`;
+    }
+  });
+
   // Collections
   eleventyConfig.addCollection("blog", (collectionApi) => {
     return collectionApi.getFilteredByGlob("src/blog/**/*.md").sort((a, b) => b.date - a.date);
