@@ -1,6 +1,9 @@
 ---
 title: Launch into the ATmosphere
 date: 2026-12-02
+summary: >
+  The ATmosphere is a web ecosystem where you control your data and identity on the web.
+  Instead of keeping parts of your data strewn across different services and apps, each with their own account, you keep them in a central place you control. This post goes into the magic of Bluesky, the ATmosphere, the underlying AT Protocol and how apps work together on existing data.
 tags:
   - decentralised
   - web

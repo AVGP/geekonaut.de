@@ -1,6 +1,9 @@
 ---
 title: "Decentralised social networks: An introduction."
 date: 2026-11-28
+summary: >
+    We've learned (painfully) how centralised social networks can turn to shit quickly (hi, Twitter). 
+    That's why we're looking into the Fediverse (ActivityPub) and the ATmosphere (atproto) for decentralised social networks.
 tags:
   - decentralised
   - social networking

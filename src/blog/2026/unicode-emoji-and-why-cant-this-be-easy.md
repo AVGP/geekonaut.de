@@ -1,6 +1,9 @@
 ---
 title: Unicode, Emoji and why can't this be easy?
 date: 2026-12-24
+summary: >
+  Emoji, Unicode, UTF8 - displaying text should be a solved problem in 2026. But, as it turns out, things aren't quite as straight-forward :(
+  Join me on a "tour des catastrophes" where we explore the difference between character sets, character encodings, Unicode versions, modifiers and hairy heart emojis due to a color-identification technique from medieval times.
 tags:
   - web
   - javascript

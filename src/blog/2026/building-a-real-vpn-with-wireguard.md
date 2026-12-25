@@ -1,6 +1,8 @@
 ---
 title: Building a real VPN with Wireguard
 date: 2026-11-21
+summary: >
+  I get annoyed by companies announcing their product as a "VPN" when it basically is a fancy proxy. In this post, I explain how an actual VPN works, how to make a simple one with an SSH tunnel and how to use wireguard for peer-to-peer and hub-and-spoke VPNs, including a walkthrough of setting up a VPN with wg-quick.
 tags:
   - linux
   - vpn
@@ -8,6 +10,8 @@ tags:
 ---
 
 ## TL;DR
+
+Whenever I see companies advertise their "VPN" solution (for _privacy_, trust me, bro) I get annoyed. Because an actual VPN isn't hard to put together and has so many additional benefits. So let's talk about these "VPN" things, actual VPNs and look at how to set one up yourself.
 
 ## What's a _real_ VPN?
 

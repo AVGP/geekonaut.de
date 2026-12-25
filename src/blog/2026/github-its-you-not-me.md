@@ -1,6 +1,9 @@
 ---
 title: GitHub - it's you, not me
 date: 2026-12-09
+summary: >
+  After 16 years using GitHub, I feel the time has come to move on. The once-beloved platform starts to show signs of enshittification.
+  Having looked into the ATmosphere, I'm moving new projects to tangled.org - lemme explain why.
 tags:
   - git
   - github
@@ -11,6 +14,12 @@ Github, we need to talk.
 
 I liked you back in 2010, when I created my account. It was fresh, much nicer than hosting CVS followed by self-hosting Subversion.
 Heck, it looked better and was easier to deal with than my self-hosted git repositories.
+
+## TL;DR
+
+- I've used (and enjoyed using) Github since 2010.
+- After a few ... mismatches ... with the open source community and Github's direction and engineering priorities, I've noticed some things
+- In light of my [attempt to move data where I control it](/blog/2026/decentralised-social-networks-an-introduction/), I've looked at [tangled](https://tangled.org) as a Github alternative
 
 ## Before Github
 

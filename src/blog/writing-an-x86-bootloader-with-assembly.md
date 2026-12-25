@@ -1,6 +1,8 @@
 ---
 title: Writing an x86 "Hello world" bootloader with assembly
 date: 2018-02-28
+summary: >
+  You can write a bootloader for x86 with a little bit of assembly code and basically write an application without an OS!
 tags:
   - low-level programming
   - assembly

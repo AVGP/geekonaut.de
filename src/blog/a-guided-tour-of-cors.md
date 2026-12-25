@@ -1,6 +1,9 @@
 ---
 title: A guided tour of CORS
 date: 2017-03-06
+summary: >
+  Browsers enforce a security policy to avoid other sites casually stealing secrets or tricking your users easily.
+  However, CORS - as that policy is called - provides a few mechanisms that aren't immediately obvious, so let's learn about them and the reasoning for their existence together!
 tags:
   - javascript
   - web development

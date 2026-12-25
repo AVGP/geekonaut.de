@@ -1,6 +1,9 @@
 ---
 title: Tiny browser game - no canvas
 date: 2026-12-23
+summary: >
+  The web platform is magical - you can even build complex 3D games right in the browser.
+  But let's NOT do that today. We'll instead build a chrome-dino-game clone just with Emoji, HTML, CSS, and JavaScript!
 tags:
   - web
   - javascript
@@ -12,6 +15,12 @@ tags:
 
 The web is an amazing platform and of course you can build all sorts of applications and even games on it!
 But how simple can we make it?
+
+## TL;DR
+
+- Let's build a game, similar to the [Chrome Dino](https://chromedino.com)
+- But we won't use any fancy custom graphics or a `<canvas>`, noo
+- We'll use Emoji, HTML, CSS, and JavaScript to build our simple version of the game.
 
 ## Chrome Dino - famously fun!
 
