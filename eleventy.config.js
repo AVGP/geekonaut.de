@@ -2,11 +2,12 @@ const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
 
 module.exports = function (eleventyConfig) {
-  eleventyConfig.addPreprocessor("drafts", "*", (data, content) => {
-		if(data.draft && process.env.ELEVENTY_RUN_MODE === "build") {
-			return false;
-		}
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+		if(data.draft && process.env.ELEVENTY_RUN_MODE === "build") return false;
 	});  
+  eleventyConfig.addPreprocessor("future", "*", ({ date }) => {
+    if(date && new Date(date) > new Date() && process.env.ELEVENTY_RUN_MODE === "build") return false;
+  });
   eleventyConfig.addPassthroughCopy("src/assets");
 	eleventyConfig.addPlugin(syntaxHighlight);
 
