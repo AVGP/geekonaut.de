@@ -36,7 +36,7 @@ I want to use this for some writing, browsing and maybe light coding every now a
 
 ## Welcome, WASP!
 
-So I sat down and put together a pretty minimal [NixOS](https://nixos.org) linux, [cage](https://hjdskes.nl/projects/cage) to boot into a kiosk-mode app and WASP, the app that runs in kiosk-mode.
+So I sat down and put together a pretty minimal [NixOS](https://nixos.org) linux, [cage](https://www.hjdskes.nl/projects/cage/) to boot into a kiosk-mode app and WASP, the app that runs in kiosk-mode.
 
 That app is written in Rust (because my Rust skills were...rusty.) and basically opens WebkitGTK to display a lean status bar. Everything else is built as web apps:
 
