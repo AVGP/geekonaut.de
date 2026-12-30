@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Rotating ASCII Image Renderer // GEEKONAUT</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121921;
+      --elevated: #1a2430;
+      --text: #e2f1e8;
+      --muted: #6e9482;
+      --accent: #38f29b;
+      --gold: #ffd166;
+      --pink: #ff6b9d;
+      --border: #38f29b;
+      --shadow: #040608;
+      --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-mono);
+      background-color: var(--bg);
+      background-image: radial-gradient(#255c45 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--text);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .window {
+      width: min(100%, 72rem);
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 6px 6px 0 var(--shadow);
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.75rem;
+      background: var(--border);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      padding: 0.75rem;
+      background: var(--elevated);
+      border: 2px solid #255c45;
+      font-size: 0.82rem;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    label {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .btn, select {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0 var(--shadow);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #14181d;
+    }
+
+    .btn-gold:hover {
+      background: #ffe08a;
+      color: #14181d;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+      width: 6.5rem;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .stage-wrap {
+      position: relative;
+      background: #070b0e;
+      border: 2px solid #255c45;
+      padding: 1rem;
+      min-height: 24rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .stage-wrap:active {
+      cursor: grabbing;
+    }
+
+    .stage-wrap.drag-over {
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 2px var(--gold);
+    }
+
+    #ascii-out {
+      font-family: var(--font-mono);
+      font-size: clamp(6px, 1.05vw, 12px);
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      white-space: pre;
+      color: var(--accent);
+      text-shadow: 0 0 6px rgba(56, 242, 155, 0.25);
+    }
+
+    #ascii-out.theme-amber {
+      color: var(--gold);
+      text-shadow: 0 0 6px rgba(255, 209, 102, 0.25);
+    }
+
+    #ascii-out.theme-white {
+      color: #f0f6fc;
+      text-shadow: none;
+    }
+
+    #ascii-out.theme-color {
+      text-shadow: none;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    #file-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="window">
+    <div class="titlebar">
+      <span>BIN://ASCII-3D-SPIN.JS — PURE VANILLA JS 3D Y-AXIS ASCII RENDERER</span>
+      <span>[DRAG IMAGE OR PASTE CTRL+V]</span>
+    </div>
+
+    <div class="body">
+      <div class="controls">
+        <button type="button" class="btn btn-gold" id="upload-btn">📂 Load Image</button>
+        <input type="file" id="file-input" accept="image/*">
+
+        <button type="button" class="btn" id="play-btn">⏸ Pause</button>
+        <button type="button" class="btn" id="copy-btn">📋 Copy Frame</button>
+        <button type="button" class="btn" id="download-btn">💾 Download HTML</button>
+
+        <div class="ctrl-group">
+          <label for="cols-range">COLS:</label>
+          <input type="range" id="cols-range" min="36" max="120" value="76">
+          <span id="cols-val">76</span>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="speed-range">SPEED:</label>
+          <input type="range" id="speed-range" min="0" max="30" value="10">
+        </div>
+
+        <div class="ctrl-group">
+          <label for="persp-range">3D DEPTH:</label>
+          <input type="range" id="persp-range" min="14" max="50" value="24">
+        </div>
+
+        <div class="ctrl-group">
+          <label for="ramp-select">RAMP:</label>
+          <select id="ramp-select">
+            <option value="classic">Classic (.:-=+*#%@)</option>
+            <option value="detailed">Detailed (70 chars)</option>
+            <option value="blocks">Blocks ( ░▒▓█)</option>
+            <option value="binary">Binary ( 01)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="theme-select">STYLE:</label>
+          <select id="theme-select">
+            <option value="green">CRT Green</option>
+            <option value="amber">CRT Amber</option>
+            <option value="white">Monochrome</option>
+            <option value="color">True Color</option>
+          </select>
+        </div>
+
+        <label class="ctrl-group" style="cursor: pointer;">
+          <input type="checkbox" id="invert-cb">
+          <span>INVERT</span>
+        </label>
+      </div>
+
+      <div class="stage-wrap" id="drop-zone" title="Drag horizontally to spin manually, or drop an image here">
+        <pre id="ascii-out" aria-label="3D rotating ASCII art"></pre>
+      </div>
+
+      <div class="status-bar">
+        <span id="status-text">Drop any image, click "Load Image", or paste from clipboard. Drag stage to scrub angle.</span>
+        <span id="angle-readout">θ = 0° // 0 FPS</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const RAMPS = {
+        classic: " .:-=+*#%@",
+        detailed: " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
+        blocks: " ░▒▓█",
+        binary: " .01"
+      };
+
+      const outEl = document.getElementById("ascii-out");
+      const dropZone = document.getElementById("drop-zone");
+      const fileInput = document.getElementById("file-input");
+      const uploadBtn = document.getElementById("upload-btn");
+      const playBtn = document.getElementById("play-btn");
+      const copyBtn = document.getElementById("copy-btn");
+      const downloadBtn = document.getElementById("download-btn");
+      const colsRange = document.getElementById("cols-range");
+      const colsVal = document.getElementById("cols-val");
+      const speedRange = document.getElementById("speed-range");
+      const perspRange = document.getElementById("persp-range");
+      const rampSelect = document.getElementById("ramp-select");
+      const themeSelect = document.getElementById("theme-select");
+      const invertCb = document.getElementById("invert-cb");
+      const statusText = document.getElementById("status-text");
+      const angleReadout = document.getElementById("angle-readout");
+
+      // Offscreen canvas for sampling the source image
+      const srcCanvas = document.createElement("canvas");
+      const srcCtx = srcCanvas.getContext("2d", { willReadFrequently: true });
+
+      const state = {
+        imgW: 0,
+        imgH: 0,
+        pixels: null, // Uint8ClampedArray RGBA
+        cols: 76,
+        rows: 38,
+        angle: 0,
+        speed: 1.0, // radians per second
+        cameraDist: 2.4,
+        playing: true,
+        rampKey: "classic",
+        theme: "green",
+        invert: false,
+        dragging: false,
+        dragStartX: 0,
+        dragStartAngle: 0,
+        lastPlainFrame: "",
+        sourceName: "ascii-3d"
+      };
+
+      // --- 1. Load source image into RGBA buffer ---
+      function setSourceFromDrawable(drawable, width, height, label) {
+        // Cap internal texture size for fast per-frame sampling
+        const maxTex = 256;
+        const scale = Math.min(1, maxTex / Math.max(width, height));
+        const w = Math.max(1, Math.round(width * scale));
+        const h = Math.max(1, Math.round(height * scale));
+
+        srcCanvas.width = w;
+        srcCanvas.height = h;
+        srcCtx.clearRect(0, 0, w, h);
+        srcCtx.drawImage(drawable, 0, 0, w, h);
+
+        state.imgW = w;
+        state.imgH = h;
+        state.pixels = srcCtx.getImageData(0, 0, w, h).data;
+        state.sourceName = (label || "ascii-3d").replace(/\.[^.]+$/, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "") || "ascii-3d";
+        updateGridDimensions();
+        statusText.textContent = `Loaded: ${label} (${width}×${height}px) — drag stage to spin manually`;
+      }
+
+      function updateGridDimensions() {
+        if (!state.imgW || !state.imgH) return;
+        const aspect = state.imgH / state.imgW;
+        // Monospace characters are roughly twice as tall as they are wide (~0.52)
+        const charAspect = 0.52;
+        // Add vertical padding so perspective-enlarged near edge never clips
+        state.rows = Math.max(16, Math.round(state.cols * aspect * charAspect * 1.35));
+      }
+
+      function loadFile(file) {
+        if (!file || !file.type.startsWith("image/")) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          setSourceFromDrawable(img, img.naturalWidth, img.naturalHeight, file.name || "pasted image");
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+      }
+
+      // Render the exact 16x16 Geekonaut site logo as the default sample
+      function loadDefaultSample() {
+        const s = 4; // 64x64 crisp pixel canvas
+        const c = document.createElement("canvas");
+        c.width = 16 * s;
+        c.height = 16 * s;
+        const g = c.getContext("2d");
+        const rect = (x, y, w, h, color) => {
+          g.fillStyle = color;
+          g.fillRect(x * s, y * s, w * s, h * s);
+        };
+        // Outer pixel frame (matches .pixel-logo in base.njk)
+        rect(2, 1, 12, 2, "#e2f1e8");
+        rect(1, 3, 2, 10, "#e2f1e8");
+        rect(13, 3, 2, 10, "#e2f1e8");
+        rect(2, 13, 12, 2, "#e2f1e8");
+        // Inner dark screen + bottom bezel
+        rect(3, 3, 10, 8, "#101614");
+        rect(3, 11, 10, 2, "#1a2430");
+        // 8-bit friendly visor eyes
+        rect(5, 5, 2, 2, "#38f29b");
+        rect(9, 5, 2, 2, "#38f29b");
+        // 8-bit smile
+        rect(5, 8, 1, 1, "#ffd166");
+        rect(6, 9, 4, 1, "#ffd166");
+        rect(10, 8, 1, 1, "#ffd166");
+        // Cartridge slots
+        rect(4, 12, 3, 1, "#ff6b9d");
+        rect(9, 12, 3, 1, "#4cc9f0");
+
+        setSourceFromDrawable(c, c.width, c.height, "geekonaut-logo");
+      }
+
+      // --- 2. 3D Y-Axis Perspective Inverse-Projection ASCII Renderer ---
+      function escapeHtml(ch) {
+        if (ch === "<") return "&lt;";
+        if (ch === ">") return "&gt;";
+        if (ch === "&") return "&amp;";
+        return ch;
+      }
+
+      function renderFrame() {
+        if (!state.pixels) return;
+
+        const cols = state.cols;
+        const rows = state.rows;
+        const imgW = state.imgW;
+        const imgH = state.imgH;
+        const pixels = state.pixels;
+        const ramp = RAMPS[state.rampKey];
+        const rampMax = ramp.length - 1;
+        const invert = state.invert;
+        const useColor = state.theme === "color";
+
+        const theta = state.angle;
+        const cosT = Math.cos(theta);
+        const sinT = Math.sin(theta);
+        const d = state.cameraDist;
+
+        // Lambertian directional shading based on surface normal facing camera
+        const absCos = Math.abs(cosT);
+        const light = 0.32 + 0.68 * absCos;
+
+        // Image plane spans u in [-1, 1], v in [-planeHalfH, planeHalfH]
+        const imgAspect = imgH / imgW;
+        const planeHalfH = imgAspect;
+
+        // Screen viewport scale so the card fits comfortably even when near edge scales up
+        const viewHalfX = 1.25;
+        const viewHalfY = planeHalfH * 1.35;
+
+        // Edge-on thickness threshold so card shows a crisp 3D spine at ~90 deg
+        const edgeOn = absCos < 0.045;
+        const centerCol = Math.floor(cols / 2);
+
+        const plainLines = new Array(rows);
+        const htmlLines = useColor ? new Array(rows) : null;
+
+        for (let r = 0; r < rows; r++) {
+          const sy = ((r + 0.5) / rows * 2 - 1) * viewHalfY;
+          let plainRow = "";
+          let htmlRow = "";
+
+          if (edgeOn) {
+            // Render crisp vertical card edge when perpendicular to camera
+            const inVert = Math.abs(sy) <= planeHalfH;
+            for (let c = 0; c < cols; c++) {
+              const ch = (inVert && c === centerCol) ? "║" : " ";
+              plainRow += ch;
+              if (useColor) htmlRow += ch;
+            }
+          } else {
+            for (let c = 0; c < cols; c++) {
+              const sx = ((c + 0.5) / cols * 2 - 1) * viewHalfX;
+
+              // Exact ray-plane intersection for plane rotated around Y-axis by theta:
+              // x' = u * cos(theta), z' = -u * sin(theta)
+              // sx = (x' * d) / (d - z')  =>  u = (sx * d) / (d * cos(theta) - sx * sin(theta))
+              const denom = d * cosT - sx * sinT;
+              if (Math.abs(denom) < 1e-5) {
+                plainRow += " ";
+                if (useColor) htmlRow += " ";
+                continue;
+              }
+
+              const u = (sx * d) / denom;
+              if (u < -1 || u > 1) {
+                plainRow += " ";
+                if (useColor) htmlRow += " ";
+                continue;
+              }
+
+              // Perspective foreshortening for y using z' = -u * sin(theta)
+              const depthFactor = (d + u * sinT) / d;
+              if (depthFactor <= 0.1) {
+                plainRow += " ";
+                if (useColor) htmlRow += " ";
+                continue;
+              }
+
+              const v = sy * depthFactor;
+              if (v < -planeHalfH || v > planeHalfH) {
+                plainRow += " ";
+                if (useColor) htmlRow += " ";
+                continue;
+              }
+
+              // Sample texture (mirror horizontally on back side like a real 2-sided card)
+              const texU = cosT >= 0 ? (u + 1) * 0.5 : (1 - u) * 0.5;
+              const texV = (v / planeHalfH + 1) * 0.5;
+
+              const px = Math.min(imgW - 1, Math.max(0, (texU * imgW) | 0));
+              const py = Math.min(imgH - 1, Math.max(0, (texV * imgH) | 0));
+              const idx = (py * imgW + px) * 4;
+
+              const a = pixels[idx + 3];
+              if (a < 32) {
+                plainRow += " ";
+                if (useColor) htmlRow += " ";
+                continue;
+              }
+
+              const R = pixels[idx];
+              const G = pixels[idx + 1];
+              const B = pixels[idx + 2];
+
+              // Perceived luminance (Rec. 709) * 3D Lambertian lighting
+              let lum = (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255;
+              if (invert) lum = 1 - lum;
+              lum = Math.min(1, Math.max(0, lum * light));
+
+              const charIdx = Math.round(lum * rampMax);
+              const ch = ramp[charIdx];
+              plainRow += ch;
+
+              if (useColor) {
+                if (ch === " ") {
+                  htmlRow += " ";
+                } else {
+                  const rLit = Math.round(R * light);
+                  const gLit = Math.round(G * light);
+                  const bLit = Math.round(B * light);
+                  htmlRow += `<span style="color:rgb(${rLit},${gLit},${bLit})">${escapeHtml(ch)}</span>`;
+                }
+              }
+            }
+          }
+
+          plainLines[r] = plainRow;
+          if (useColor) htmlLines[r] = htmlRow;
+        }
+
+        state.lastPlainFrame = plainLines.join("\n");
+        if (useColor) {
+          outEl.innerHTML = htmlLines.join("\n");
+        } else {
+          outEl.textContent = state.lastPlainFrame;
+        }
+      }
+
+      // --- 3. Animation Loop ---
+      let lastTime = performance.now();
+      let fpsFrames = 0;
+      let fpsTimer = lastTime;
+      let currentFps = 60;
+
+      function tick(now) {
+        const dt = Math.min(0.1, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (state.playing && !state.dragging) {
+          state.angle = (state.angle + state.speed * dt) % (Math.PI * 2);
+        }
+
+        renderFrame();
+
+        fpsFrames++;
+        if (now - fpsTimer >= 500) {
+          currentFps = Math.round((fpsFrames * 1000) / (now - fpsTimer));
+          fpsFrames = 0;
+          fpsTimer = now;
+        }
+
+        const deg = Math.round((((state.angle * 180) / Math.PI) % 360 + 360) % 360);
+        angleReadout.textContent = `θ = ${deg}° // ${currentFps} FPS`;
+
+        requestAnimationFrame(tick);
+      }
+
+      // --- 4. UI & Input Wiring ---
+      uploadBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
+      });
+
+      // Drag & drop image onto stage
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("drag-over");
+      });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("drag-over");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Paste image from clipboard
+      window.addEventListener("paste", (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith("image/")) {
+            loadFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      // Drag stage horizontally to manually spin
+      dropZone.addEventListener("pointerdown", (e) => {
+        state.dragging = true;
+        state.dragStartX = e.clientX;
+        state.dragStartAngle = state.angle;
+        dropZone.setPointerCapture(e.pointerId);
+      });
+      dropZone.addEventListener("pointermove", (e) => {
+        if (!state.dragging) return;
+        state.angle = state.dragStartAngle + (e.clientX - state.dragStartX) * 0.012;
+      });
+      dropZone.addEventListener("pointerup", () => { state.dragging = false; });
+      dropZone.addEventListener("pointercancel", () => { state.dragging = false; });
+
+      playBtn.addEventListener("click", () => {
+        state.playing = !state.playing;
+        playBtn.textContent = state.playing ? "⏸ Pause" : "▶ Play";
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!state.lastPlainFrame) return;
+        try {
+          await navigator.clipboard.writeText(state.lastPlainFrame);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "✓ Copied!";
+          setTimeout(() => { copyBtn.textContent = orig; }, 1200);
+        } catch {
+          statusText.textContent = "Clipboard copy blocked by browser permissions.";
+        }
+      });
+
+      function buildStandaloneHtml() {
+        const dataUrl = srcCanvas.toDataURL("image/png");
+        const cfg = {
+          cols: state.cols,
+          rows: state.rows,
+          speed: state.speed,
+          cameraDist: state.cameraDist,
+          ramp: RAMPS[state.rampKey],
+          theme: state.theme,
+          invert: state.invert
+        };
+
+        const colorCss =
+          cfg.theme === "amber" ? "color:#ffd166;text-shadow:0 0 6px rgba(255,209,102,.25);" :
+          cfg.theme === "white" ? "color:#f0f6fc;" :
+          cfg.theme === "color" ? "" :
+          "color:#38f29b;text-shadow:0 0 6px rgba(56,242,155,.25);";
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${state.sourceName} — 3D ASCII</title>
+<style>
+html,body{margin:0;height:100%;background:#070b0e;display:grid;place-items:center;overflow:hidden}
+pre{margin:0;font:clamp(6px,1.15vw,13px)/1.05 ui-monospace,"Cascadia Code","Source Code Pro",Menlo,Consolas,monospace;letter-spacing:.05em;white-space:pre;user-select:none;${colorCss}}
+</style>
+</head>
+<body>
+<pre id="a"></pre>
+<script>
+(()=>{
+const cfg=${JSON.stringify(cfg)};
+const out=document.getElementById("a");
+const c=document.createElement("canvas");
+const x=c.getContext("2d",{willReadFrequently:true});
+const esc=s=>s==="<"?"&lt;":s===">"?"&gt;":s==="&"?"&amp;":s;
+let W=0,H=0,px=null,ang=0,last=performance.now();
+const img=new Image();
+img.onload=()=>{W=c.width=img.naturalWidth;H=c.height=img.naturalHeight;x.drawImage(img,0,0);px=x.getImageData(0,0,W,H).data;requestAnimationFrame(tick);};
+img.src=${JSON.stringify(dataUrl)};
+function tick(now){
+const dt=Math.min(.1,(now-last)/1e3);last=now;
+ang=(ang+cfg.speed*dt)%(Math.PI*2);
+const {cols,rows,cameraDist:d,ramp,invert,theme}=cfg,rm=ramp.length-1,useCol=theme==="color";
+const cosT=Math.cos(ang),sinT=Math.sin(ang),absCos=Math.abs(cosT),light=.32+.68*absCos;
+const halfH=H/W,viewX=1.25,viewY=halfH*1.35,edge=absCos<.045,mid=cols>>1;
+const lines=new Array(rows);
+for(let r=0;r<rows;r++){
+const sy=((r+.5)/rows*2-1)*viewY;let row="";
+if(edge){const ok=Math.abs(sy)<=halfH;for(let col=0;col<cols;col++)row+=(ok&&col===mid)?"║":" ";}
+else{for(let col=0;col<cols;col++){
+const sx=((col+.5)/cols*2-1)*viewX,den=d*cosT-sx*sinT;
+if(Math.abs(den)<1e-5){row+=" ";continue;}
+const u=(sx*d)/den;if(u<-1||u>1){row+=" ";continue;}
+const df=(d+u*sinT)/d;if(df<=.1){row+=" ";continue;}
+const v=sy*df;if(v<-halfH||v>halfH){row+=" ";continue;}
+const tu=cosT>=0?(u+1)*.5:(1-u)*.5,tv=(v/halfH+1)*.5;
+const ix=Math.min(W-1,Math.max(0,(tu*W)|0)),iy=Math.min(H-1,Math.max(0,(tv*H)|0));
+const i=(iy*W+ix)*4;if(px[i+3]<32){row+=" ";continue;}
+const R=px[i],G=px[i+1],B=px[i+2];
+let lum=(.2126*R+.7152*G+.0722*B)/255;if(invert)lum=1-lum;
+const ch=ramp[Math.round(Math.min(1,Math.max(0,lum*light))*rm)];
+row+=useCol?(ch===" "?" ":\`<span style="color:rgb(\${Math.round(R*light)},\${Math.round(G*light)},\${Math.round(B*light)})">\${esc(ch)}</span>\`):ch;
+}}
+lines[r]=row;
+}
+if(useCol)out.innerHTML=lines.join("\\n");else out.textContent=lines.join("\\n");
+requestAnimationFrame(tick);
+}
+})();
+<\/script>
+</body>
+</html>`;
+      }
+
+      downloadBtn.addEventListener("click", () => {
+        if (!state.pixels) return;
+        const html = buildStandaloneHtml();
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${state.sourceName}-ascii-3d.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        statusText.textContent = `Downloaded ${state.sourceName}-ascii-3d.html`;
+      });
+
+      colsRange.addEventListener("input", () => {
+        state.cols = Number(colsRange.value);
+        colsVal.textContent = state.cols;
+        updateGridDimensions();
+      });
+
+      speedRange.addEventListener("input", () => {
+        state.speed = Number(speedRange.value) / 10;
+      });
+
+      perspRange.addEventListener("input", () => {
+        // Higher slider = stronger perspective (closer camera)
+        state.cameraDist = 6.4 - Number(perspRange.value) / 10;
+      });
+
+      rampSelect.addEventListener("change", () => {
+        state.rampKey = rampSelect.value;
+      });
+
+      themeSelect.addEventListener("change", () => {
+        state.theme = themeSelect.value;
+        outEl.className = "";
+        if (state.theme !== "green") {
+          outEl.classList.add(`theme-${state.theme}`);
+        }
+      });
+
+      invertCb.addEventListener("change", () => {
+        state.invert = invertCb.checked;
+      });
+
+      // Boot!
+      loadDefaultSample();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
