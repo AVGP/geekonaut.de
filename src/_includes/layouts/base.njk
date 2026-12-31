@@ -25,6 +25,9 @@
   <meta name="description" content="{{ ogDescription }}">
   <meta name="author" content="{{ site.author.name }} (@{{ site.author.handle }})">
   <link rel="canonical" href="{{ canonicalUrl }}">
+  {% if isArticle and site.author.did %}
+  <link rel="site.standard.document" href="at://{{ site.author.did }}/site.standard.document/{{ standard_rkey or (page.date | deterministicTid(page.url)) }}">
+  {% endif %}
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:type" content="{% if isArticle %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ ogTitle }}">
