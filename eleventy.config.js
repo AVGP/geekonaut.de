@@ -1,5 +1,6 @@
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
+const { deterministicTid } = require("./scripts/tid.js");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
@@ -21,6 +22,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (dateObj) => {
     if (!dateObj) return new Date().toISOString();
     return new Date(dateObj).toISOString();
+  });
+
+  // Deterministic ATProto TID (for standard.site rkeys)
+  eleventyConfig.addFilter("deterministicTid", (dateObj, seed) => {
+    return deterministicTid(dateObj, seed);
   });
 
   // Reading time & byte size filters for 8-bit HUD metadata
