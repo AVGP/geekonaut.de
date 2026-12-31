@@ -86,7 +86,7 @@ Then, we'd need to authenticate with our PDS and create the records for our beac
 ```
 
 Nothing too fancy. Basically coordinates with fluff.
-Last but not least I've used [a python script]() I had Antigravity put together for me to do all these steps and create beacons from my location history.
+Last but not least I've used [a python script](https://gist.github.com/AVGP/27da57cb3b4840f5cc57e1f3ee2ff03c) I had Antigravity put together for me to do all these steps and create beacons from my location history.
 
 You'll need your Atmosphere handle, an app password and your JSON file from your Android device.
 
