@@ -1,6 +1,10 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
 const { deterministicTid } = require("./scripts/tid.js");
+const { MANIFEST_PATH, syncStandardSite } = require("./scripts/sync-standard-site.js");
+const siteData = require("./src/_data/site.json");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
@@ -131,8 +135,12 @@ module.exports = function (eleventyConfig) {
   });
 
   // Collections
+  let latestBlogItems = [];
   eleventyConfig.addCollection("blog", (collectionApi) => {
-    return collectionApi.getFilteredByGlob("src/blog/**/*.md").sort((a, b) => b.date - a.date);
+    latestBlogItems = collectionApi
+      .getFilteredByGlob("src/blog/**/*.md")
+      .sort((a, b) => b.date - a.date);
+    return latestBlogItems;
   });
 
   eleventyConfig.addCollection("stuff", (collectionApi) => {
@@ -142,6 +150,70 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addPlugin(pluginRss);
+
+  // Write standard.site build manifest and optionally sync to ATProto PDS
+  const stripHtmlToText = (html) => {
+    if (!html) return "";
+    return String(html)
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/<style[\s\S]*?<\/style>/gi, "")
+      .replace(/<\/(p|div|h[1-6]|li|blockquote|pre|tr)>/gi, "\n\n")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&mdash;/g, "—")
+      .replace(/&ndash;/g, "–")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  };
+
+  eleventyConfig.on("eleventy.after", async ({ runMode }) => {
+    const posts = latestBlogItems.map((item) => {
+      const tags = Array.isArray(item.data.tags)
+        ? item.data.tags.filter((t) => t !== "blog" && t !== "stuff")
+        : [];
+      const publishedAt = item.date
+        ? new Date(item.date).toISOString()
+        : new Date().toISOString();
+      const rkey = item.data.standard_rkey || deterministicTid(publishedAt, item.url);
+
+      let textContent = "";
+      try {
+        textContent = stripHtmlToText(item.templateContent);
+      } catch {
+        textContent = "";
+      }
+
+      return {
+        rkey,
+        path: item.url,
+        title: item.data.title || "",
+        description: item.data.summary || item.data.description || "",
+        publishedAt,
+        tags,
+        textContent
+      };
+    });
+
+    fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
+    fs.writeFileSync(
+      MANIFEST_PATH,
+      JSON.stringify({ generatedAt: new Date().toISOString(), site: siteData, posts }, null, 2)
+    );
+
+    if (runMode === "build" && process.env.STANDARD_SITE_SYNC === "1") {
+      await syncStandardSite({
+        site: siteData,
+        posts,
+        dryRun: process.env.STANDARD_SITE_DRY_RUN === "1",
+        force: process.env.STANDARD_SITE_FORCE === "1"
+      });
+    }
+  });
 
   // polling because...ugh
   eleventyConfig.setChokidarConfig({

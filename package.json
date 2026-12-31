@@ -6,7 +6,9 @@
     "build": "eleventy",
     "start": "eleventy --serve",
     "serve": "eleventy --serve",
-    "telnet": "go run ./telnet"
+    "telnet": "go run ./telnet",
+    "sync:standard": "node scripts/sync-standard-site.js",
+    "sync:standard:dry": "node scripts/sync-standard-site.js --dry-run"
   },
   "keywords": [
     "geekonaut",
