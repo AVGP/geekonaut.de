@@ -194,6 +194,7 @@ module.exports = function (eleventyConfig) {
         title: item.data.title || "",
         description: item.data.summary || item.data.description || "",
         publishedAt,
+        draft: Boolean(item.data.draft),
         tags,
         textContent
       };

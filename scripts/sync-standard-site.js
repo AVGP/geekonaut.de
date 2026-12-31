@@ -194,10 +194,22 @@ async function syncStandardSite({ site, posts, dryRun = false, force = false }) 
 
   const desiredDocs = [];
   let skipped = 0;
+  const nowMs = Date.now();
 
   for (const post of posts || []) {
+    if (post.draft) {
+      console.log(`[standard.site] Skipping ${post.path} (draft)`);
+      skipped++;
+      continue;
+    }
     if (!post.title || !String(post.title).trim()) {
       console.log(`[standard.site] Skipping ${post.path} (missing title)`);
+      skipped++;
+      continue;
+    }
+    const publishedMs = new Date(post.publishedAt).getTime();
+    if (!Number.isFinite(publishedMs) || publishedMs > nowMs) {
+      console.log(`[standard.site] Skipping ${post.path} (future date: ${post.publishedAt})`);
       skipped++;
       continue;
     }
