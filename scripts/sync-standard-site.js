@@ -236,7 +236,7 @@ async function syncStandardSite({ site, posts, dryRun = false, force = false }) 
     throw new Error("Missing ATPROTO_APP_PASSWORD environment variable.");
   }
 
-  const identifier = process.env.ATPROTO_IDENTIFIER || resolvedDid;
+  const identifier = process.env.ATPROTO_DID || resolvedDid;
   const session = await createSession(pdsUrl, identifier, password);
   const repo = session.did || resolvedDid;
   const accessJwt = session.accessJwt;
