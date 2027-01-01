@@ -14,6 +14,7 @@ module.exports = function (eleventyConfig) {
     if(date && new Date(date) > new Date() && process.env.ELEVENTY_RUN_MODE === "build") return false;
   });
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy({ "src/assets/images/favicon.ico": "favicon.ico" });
 	eleventyConfig.addPlugin(syntaxHighlight);
 
   // Date formatting filter (YYYY-MM-DD for 8-bit terminal clarity)
